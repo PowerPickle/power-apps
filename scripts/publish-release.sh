@@ -7,8 +7,12 @@
 #   <zip>  the release zip, with the .app at its top level
 #
 # It reads the version and bundle identifier from the app inside the zip, computes the
-# zip's SHA-256 and size, updates catalog.json (version, url, sha256, size), and prints the
+# zip's SHA-256 and size, updates catalog.json (version, url, sha256, size; Power Launcher's
+# own entry is added the first time), writes SHA256SUMS beside the zip, and prints the
 # `gh release create` command to run. It runs nothing on GitHub itself.
+#
+# Release files are named <App name without spaces>-<version>-macos-arm64.zip plus
+# SHA256SUMS, for example PowerLauncher-0.3.9-macos-arm64.zip.
 set -euo pipefail
 REPO="PowerPickle/power-apps"
 here="$(cd "$(dirname "$0")/.." && pwd)"
@@ -28,17 +32,23 @@ bundle="${plist_path%%/*}"
 [ -n "$version" ] || { echo "the app in the zip has no version" >&2; exit 1; }
 sha="$(/usr/bin/shasum -a 256 "$zip" | awk '{print $1}')"
 size="$(/usr/bin/stat -f %z "$zip")"
-asset="${bundle%.app}"; asset="${asset// /}.zip"
+asset="${bundle%.app}"; asset="${asset// /}-${version}-macos-arm64.zip"
 tag="${app}-v${version}"
 url="https://github.com/${REPO}/releases/download/${tag}/${asset}"
 
-if [ "$app" != "powerlauncher" ]; then
-  /usr/bin/python3 - "$here/catalog.json" "$app" "$version" "$url" "$sha" "$size" "$bundle" "$bundle_id" <<'PY'
+/usr/bin/python3 - "$here/catalog.json" "$app" "$version" "$url" "$sha" "$size" "$bundle" "$bundle_id" <<'PY'
 import json, sys
 path, app, version, url, sha, size, bundle, bundle_id = sys.argv[1:]
 with open(path) as f:
     catalog = json.load(f)
 entry = next((a for a in catalog["apps"] if a["id"] == app), None)
+if entry is None and app == "powerlauncher":
+    # Power Launcher reads its own entry to offer its own updates; it never shows it as an app.
+    entry = {"id": "powerlauncher", "name": "Power Launcher",
+             "tagline": "Install, update and open the Power apps", "category": "Power apps",
+             "bundle": "Power Launcher.app", "bundle_id": "com.rkservicespdx.powerlauncher",
+             "accent": [60, 66, 79]}
+    catalog["apps"].append(entry)
 if entry is None:
     sys.exit(f"{app} is not in catalog.json")
 if entry["bundle"] != bundle:
@@ -54,15 +64,17 @@ with open(path + ".tmp", "w") as f:
 import os
 os.replace(path + ".tmp", path)
 PY
-  echo "catalog.json: $app $version, sha256 $sha, $size bytes"
-fi
+echo "catalog.json: $app $version, sha256 $sha, $size bytes"
+sums="$(dirname "$zip")/SHA256SUMS"
+printf '%s  %s\n' "$sha" "$asset" > "$sums"
+echo "SHA256SUMS: $sums"
 
 cat <<CMD
 
 Next (not run): upload the zip as a release, then commit and push catalog.json.
 
-  dir=\$(mktemp -d) && cp "$zip" "\$dir/$asset"
-  gh release create "$tag" "\$dir/$asset" --repo "$REPO" --title "${bundle%.app} $version" --notes "SHA-256: $sha"
+  dir=\$(mktemp -d) && cp "$zip" "\$dir/$asset" && cp "$sums" "\$dir/SHA256SUMS"
+  gh release create "$tag" "\$dir/$asset" "\$dir/SHA256SUMS" --repo "$REPO" --title "${bundle%.app} $version" --notes "SHA-256: $sha"
   git -C "$here" commit -am "$app $version" && git -C "$here" push
 
 The download address will be:

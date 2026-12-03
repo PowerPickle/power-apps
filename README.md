@@ -21,13 +21,14 @@ device.
 
 ## Install
 
-**The easy way:** download `PowerLauncher.zip` from
+**The easy way:** download `PowerLauncher-<version>-macos-arm64.zip` from
 [Releases](https://github.com/PowerPickle/power-apps/releases), open it, drag
 **Power Launcher** to Applications and open it. Then install any of the other apps from
 inside Power Launcher. It checks each download before installing it and shows when an
-update is out. Updates install only when you click.
+update is out, for itself too. Updates install only when you click.
 
-**One app at a time:** download any app's zip (for example `PowerSlicer.zip`) from
+**One app at a time:** download any app's zip (for example
+`PowerSlicer-<version>-macos-arm64.zip`) from
 [Releases](https://github.com/PowerPickle/power-apps/releases), open it, and drag the app
 to Applications.
 
@@ -48,14 +49,18 @@ support@rkservicespdx.com.
 
 `catalog.json` is the app list Power Launcher reads (from
 `https://raw.githubusercontent.com/PowerPickle/power-apps/main/catalog.json`). Each release
-zip is uploaded to a GitHub release tagged `<app>-v<version>` and named `<App>.zip`.
+zip is uploaded to a GitHub release tagged `<app>-v<version>`, named
+`<App name without spaces>-<version>-macos-arm64.zip`, with a `SHA256SUMS` file beside it.
+Releases published before 2026-12 are named `<App>.zip`; their addresses in `catalog.json`
+stay as they are.
 
 To publish a release:
 
 ```bash
-scripts/publish-release.sh powerslicer ~/Downloads/PowerSlicer.zip
+scripts/publish-release.sh powerslicer ~/Downloads/PowerSlicer-0.1.11-alpha-macos-arm64.zip
 ```
 
 It reads the version and identifier from the app in the zip, fills in `version`, `url`,
-`sha256` and `size` in `catalog.json`, and prints the `gh release create` command to run.
+`sha256` and `size` in `catalog.json` (adding Power Launcher's own entry the first time it
+is published), writes `SHA256SUMS`, and prints the `gh release create` command to run.
 An entry with an empty `sha256` is shown in Power Launcher as not available yet.
