@@ -151,6 +151,24 @@
       "sha256": "af63093ecaa34b1394342747a8b7d39ea22a9c3cebf47a0a341fc3187c1a6047",
       "min_macos": "26.0",
       "size": 14615798
+    },
+    {
+      "id": "powerlauncher",
+      "name": "Power Launcher",
+      "tagline": "Install, update and open the Power apps",
+      "category": "Power apps",
+      "bundle": "Power Launcher.app",
+      "bundle_id": "com.rkservicespdx.powerlauncher",
+      "accent": [
+        60,
+        66,
+        79
+      ],
+      "version": "0.3.9",
+      "url": "https://github.com/PowerPickle/power-apps/releases/download/powerlauncher-v0.3.9/PowerLauncher-0.3.9-macos-arm64.zip",
+      "sha256": "f2652282f8eaae5c835b442f1211bd951742a65fba98239f91cc1794a393a059",
+      "size": 7151147,
+      "min_macos": "26.0"
     }
   ]
 }
