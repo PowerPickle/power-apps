@@ -65,12 +65,10 @@ Branch `main`. Agents commit locally only; the maintainer reviews and pushes.
 
 - `TERMS.md`, `PRIVACY.md` and `SECURITY.md` keep their upper-case names: the shipped apps
   link to them by these names.
-- The local folder still has its earlier name; the naming standard names it after the
-  repository (`power-apps`). A prepared script renames it and every reference.
 
 ## 10. Open work and next steps
 
-1. Rename the local folder to `power-apps` (prepared script, run after the 2026-12-03 pass).
+None.
 
 ## 11. Key documents
 
@@ -83,4 +81,5 @@ Branch `main`. Agents commit locally only; the maintainer reviews and pushes.
 
 | Date | Change | By |
 |---|---|---|
+| `2026-12-03` | Local folder renamed to `power-apps` (NAMING.md §4); references updated. | rename script |
 | `2026-12-03` | Index created; release names `<App>-<version>-macos-arm64.zip` + `SHA256SUMS`; Power Launcher's own entry; accents from the icons. | Claude Opus 5.5 |

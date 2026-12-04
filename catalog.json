@@ -25,7 +25,14 @@
         "igs",
         "stl",
         "obj",
-        "ply"
+        "ply",
+        "3mf",
+        "gcode",
+        "gco",
+        "g",
+        "nc",
+        "tap",
+        "ngc"
       ],
       "version": "0.45.17-alpha",
       "url": "https://github.com/PowerPickle/power-apps/releases/download/power3d-v0.45.17-alpha/Power3D.zip",
