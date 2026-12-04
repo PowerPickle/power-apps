@@ -34,11 +34,11 @@
         "tap",
         "ngc"
       ],
-      "version": "0.45.17-alpha",
-      "url": "https://github.com/PowerPickle/power-apps/releases/download/power3d-v0.45.17-alpha/Power3D.zip",
-      "sha256": "67c97f862734ad950ca45686e11669c187227576f7c3c6aa5620dd11220f9a1f",
+      "version": "0.45.23-alpha",
+      "url": "https://github.com/PowerPickle/power-apps/releases/download/power3d-v0.45.23-alpha/Power3D-0.45.23-alpha-macos-arm64.zip",
+      "sha256": "b23afd9b0ffc0e724341783778c153683c35b8a505a85bfaabbed3b7d929779b",
       "min_macos": "26.0",
-      "size": 41936008
+      "size": 42147697
     },
     {
       "id": "powerscan",
@@ -56,11 +56,11 @@
         175,
         175
       ],
-      "version": "0.2.35-alpha",
-      "url": "https://github.com/PowerPickle/power-apps/releases/download/powerscan-v0.2.35-alpha/PowerScan.zip",
-      "sha256": "2c468d6b248bf4dea0b72a91b1942b3a84aa240258c89c147c8df80b542fc058",
+      "version": "0.2.38-alpha",
+      "url": "https://github.com/PowerPickle/power-apps/releases/download/powerscan-v0.2.38-alpha/PowerScan-0.2.38-alpha-macos-arm64.zip",
+      "sha256": "6b96ed4c9a62232fcd35715f506b7b3a30319dbb33b566ca16f1c442d8cfe034",
       "min_macos": "26.0",
-      "size": 12142374
+      "size": 12200759
     },
     {
       "id": "powerslicer",
@@ -96,11 +96,11 @@
         "omsla",
         "ctb"
       ],
-      "version": "0.1.10-alpha",
-      "url": "https://github.com/PowerPickle/power-apps/releases/download/powerslicer-v0.1.10-alpha/PowerSlicer.zip",
-      "sha256": "70595f21863406bbcc7ba1ab56b862f78f77c8fe74370e839b3b78d7858828a4",
+      "version": "0.1.36-alpha",
+      "url": "https://github.com/PowerPickle/power-apps/releases/download/powerslicer-v0.1.36-alpha/PowerSlicer-0.1.36-alpha-macos-arm64.zip",
+      "sha256": "3aa090438caed156a419d7bc278fc2e0941b8663a2a81346238f5db6057c4246",
       "min_macos": "26.0",
-      "size": 36388954
+      "size": 37793745
     },
     {
       "id": "powerprint",
@@ -118,11 +118,11 @@
         81,
         224
       ],
-      "version": "0.3.6-alpha",
-      "url": "https://github.com/PowerPickle/power-apps/releases/download/powerprint-v0.3.6-alpha/PowerPrint.zip",
-      "sha256": "10dad606e10be4bba95eaa553a0247f44ed28ed5ae805e5c05b2c15548750b56",
+      "version": "0.6.2-alpha",
+      "url": "https://github.com/PowerPickle/power-apps/releases/download/powerprint-v0.6.2-alpha/PowerPrint-0.6.2-alpha-macos-arm64.zip",
+      "sha256": "36445849c82e54d778c6af86202c93f57ad7cee0ede96e39f328f56e13b409df",
       "min_macos": "26.0",
-      "size": 13909621
+      "size": 22636142
     },
     {
       "id": "powercut",
@@ -143,13 +143,14 @@
       "opens": [
         "svg",
         "dxf",
+        "pdf",
         "gcode"
       ],
-      "version": "0.2.6",
-      "url": "https://github.com/PowerPickle/power-apps/releases/download/powercut-v0.2.6/PowerCut.zip",
-      "sha256": "d09273d17dda5b855cf214f60b04ae19b27295e8afa4abe4f9b6751cf9b00ddf",
+      "version": "0.3.0",
+      "url": "https://github.com/PowerPickle/power-apps/releases/download/powercut-v0.3.0/PowerCut-0.3.0-macos-arm64.zip",
+      "sha256": "af63093ecaa34b1394342747a8b7d39ea22a9c3cebf47a0a341fc3187c1a6047",
       "min_macos": "26.0",
-      "size": 13433384
+      "size": 14615798
     }
   ]
 }
