@@ -8,7 +8,7 @@ the app downloads.
 
 | App | What it does |
 | --- | --- |
-| **Power Launcher** | Installs the Power apps, shows when updates are out, and opens files in the app that reads them |
+| **PowerSuite** | Installs the Power apps, shows when updates are out, and opens files in the app that reads them |
 | **Power3D** | 3D CAD: sketch, model and change parts, make drawings, and export them for 3D printing or machining |
 | **PowerSlicer** | Slicer for filament (FDM) and resin printers: turns models into print files and sends them to your printer |
 | **PowerScan** | 3D scanning with a supported scanner, handheld or on an optional turntable: clean up, measure and export meshes |
@@ -21,11 +21,14 @@ device.
 
 ## Install
 
-**The easy way:** download `PowerLauncher-<version>-macos-arm64.zip` from
+**The easy way:** download `PowerSuite-<version>-macos-arm64.zip` from
 [Releases](https://github.com/PowerPickle/power-apps/releases), open it, drag
-**Power Launcher** to Applications and open it. Then install any of the other apps from
-inside Power Launcher. It checks each download before installing it and shows when an
+**PowerSuite** to Applications and open it. Then install any of the other apps from
+inside PowerSuite. It checks each download before installing it and shows when an
 update is out, for itself too. Updates install only when you click.
+
+PowerSuite was called Power Launcher before version 0.4.0. If you have Power Launcher,
+update it from its own window: it becomes PowerSuite and keeps your apps and settings.
 
 **One app at a time:** download any app's zip (for example
 `PowerSlicer-<version>-macos-arm64.zip`) from
@@ -47,7 +50,7 @@ support@rkservicespdx.com.
 
 ## For publishers
 
-`catalog.json` is the app list Power Launcher reads (from
+`catalog.json` is the app list PowerSuite reads (from
 `https://raw.githubusercontent.com/PowerPickle/power-apps/main/catalog.json`). Each release
 zip is uploaded to a GitHub release tagged `<app>-v<version>`, named
 `<App name without spaces>-<version>-macos-arm64.zip`, with a `SHA256SUMS` file beside it.
@@ -61,6 +64,14 @@ scripts/publish-release.sh powerslicer ~/Downloads/PowerSlicer-0.1.11-alpha-maco
 ```
 
 It reads the version and identifier from the app in the zip, fills in `version`, `url`,
-`sha256` and `size` in `catalog.json` (adding Power Launcher's own entry the first time it
-is published), writes `SHA256SUMS`, and prints the `gh release create` command to run.
-An entry with an empty `sha256` is shown in Power Launcher as not available yet.
+`sha256` and `size` in `catalog.json`, writes `SHA256SUMS`, and prints the
+`gh release create` command to run. An entry with an empty `sha256` is shown in PowerSuite
+as not available yet.
+
+PowerSuite's own entry keeps the id `powerlauncher` and the bundle `Power Launcher.app`:
+copies from before 0.4.0 update only from a zip that holds the app under that name. Its
+release (tag `powerlauncher-v<version>`) carries two zips of the same app:
+`PowerLauncher-<version>-macos-arm64.zip`, which `catalog.json` points to, and
+`PowerSuite-<version>-macos-arm64.zip` for people downloading it by hand. Publish with
+`scripts/publish-release.sh powerlauncher <PowerLauncher zip>` and add the second zip and
+its `SHA256SUMS` line to the release.

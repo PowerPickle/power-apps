@@ -3,16 +3,19 @@
 #
 # Usage: scripts/publish-release.sh <app> <zip>
 #   <app>  catalog id (power3d, powerscan, powerslicer, powerprint, powercut)
-#          or powerlauncher
+#          or powerlauncher (PowerSuite: its entry keeps this id and Power Launcher.app,
+#          for copies from before 0.4.0; pass the PowerLauncher-<version> zip)
 #   <zip>  the release zip, with the .app at its top level
 #
 # It reads the version and bundle identifier from the app inside the zip, computes the
-# zip's SHA-256 and size, updates catalog.json (version, url, sha256, size; Power Launcher's
-# own entry is added the first time), writes SHA256SUMS beside the zip, and prints the
+# zip's SHA-256 and size, updates catalog.json (version, url, sha256, size; PowerSuite's
+# own entry is added if missing), writes SHA256SUMS beside the zip, and prints the
 # `gh release create` command to run. It runs nothing on GitHub itself.
 #
 # Release files are named <App name without spaces>-<version>-macos-arm64.zip plus
-# SHA256SUMS, for example PowerLauncher-0.3.9-macos-arm64.zip.
+# SHA256SUMS, for example PowerSlicer-0.1.36-alpha-macos-arm64.zip. PowerSuite's release also
+# carries PowerSuite-<version>-macos-arm64.zip (the same app as PowerSuite.app): add it and
+# its SHA256SUMS line to the release by hand.
 set -euo pipefail
 REPO="PowerPickle/power-apps"
 here="$(cd "$(dirname "$0")/.." && pwd)"
@@ -34,6 +37,7 @@ sha="$(/usr/bin/shasum -a 256 "$zip" | awk '{print $1}')"
 size="$(/usr/bin/stat -f %z "$zip")"
 asset="${bundle%.app}"; asset="${asset// /}-${version}-macos-arm64.zip"
 tag="${app}-v${version}"
+title="${bundle%.app}"; [ "$app" = powerlauncher ] && title="PowerSuite"
 url="https://github.com/${REPO}/releases/download/${tag}/${asset}"
 
 /usr/bin/python3 - "$here/catalog.json" "$app" "$version" "$url" "$sha" "$size" "$bundle" "$bundle_id" <<'PY'
@@ -43,8 +47,8 @@ with open(path) as f:
     catalog = json.load(f)
 entry = next((a for a in catalog["apps"] if a["id"] == app), None)
 if entry is None and app == "powerlauncher":
-    # Power Launcher reads its own entry to offer its own updates; it never shows it as an app.
-    entry = {"id": "powerlauncher", "name": "Power Launcher",
+    # PowerSuite reads its own entry to offer its own updates; it never shows it as an app.
+    entry = {"id": "powerlauncher", "name": "PowerSuite",
              "tagline": "Install, update and open the Power apps", "category": "Power apps",
              "bundle": "Power Launcher.app", "bundle_id": "com.rkservicespdx.powerlauncher",
              "accent": [60, 66, 79]}
@@ -74,7 +78,7 @@ cat <<CMD
 Next (not run): upload the zip as a release, then commit and push catalog.json.
 
   dir=\$(mktemp -d) && cp "$zip" "\$dir/$asset" && cp "$sums" "\$dir/SHA256SUMS"
-  gh release create "$tag" "\$dir/$asset" "\$dir/SHA256SUMS" --repo "$REPO" --title "${bundle%.app} $version" --notes "SHA-256: $sha"
+  gh release create "$tag" "\$dir/$asset" "\$dir/SHA256SUMS" --repo "$REPO" --title "$title $version" --notes "SHA-256: $sha"
   git -C "$here" commit -am "$app $version" && git -C "$here" push
 
 The download address will be:

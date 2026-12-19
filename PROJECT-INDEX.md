@@ -10,13 +10,13 @@ pushed: keep it free of personal paths, accounts and anything private.
 | Category | business |
 | Type | Public download repository: app list (`catalog.json`), release downloads, terms |
 | Status | active |
-| Last verified | `2026-12-03` |
+| Last verified | `2026-12-18` |
 | Remote | `origin` = `github.com/PowerPickle/power-apps` (public) |
 
 ## 1. What this is
 
-The public home of the Power apps for Mac: `catalog.json` is the app list Power Launcher
-reads, each app's release zip is attached to a GitHub release here, and the terms,
+The public home of the Power apps for Mac: `catalog.json` is the app list PowerSuite
+(Power Launcher before 0.4.0) reads, each app's release zip is attached to a GitHub release here, and the terms,
 privacy and security policies the apps link to live here. No app source code.
 
 ## 2. Current state
@@ -28,6 +28,11 @@ privacy and security policies the apps link to live here. No app source code.
   entry the first time it publishes it (Power Launcher reads it to offer its own update).
   Accent colours match the app icons. Releases already published keep their `<App>.zip`
   names and addresses.
+- 2026-12-18: Power Launcher is now PowerSuite. The list offers PowerSuite 0.4.0 under the
+  entry `powerlauncher` (id and bundle `Power Launcher.app` kept so copies from before 0.4.0
+  can update; the app then renames itself). Release `powerlauncher-v0.4.0` holds
+  `PowerLauncher-0.4.0-macos-arm64.zip` (the list's download), `PowerSuite-0.4.0-macos-arm64.zip`
+  (for downloading by hand) and `SHA256SUMS`.
 
 ## 3. Layout
 
@@ -59,7 +64,8 @@ A release is published by uploading its zip and `SHA256SUMS` with the printed
 
 ## 8. Git and branches
 
-Branch `main`. Agents commit locally only; the maintainer reviews and pushes.
+Branch `main`. Agents commit locally only, unless the maintainer approved that one publish;
+otherwise the maintainer reviews and pushes.
 
 ## 9. Known issues and gotchas
 
@@ -68,7 +74,8 @@ Branch `main`. Agents commit locally only; the maintainer reviews and pushes.
 
 ## 10. Open work and next steps
 
-None.
+- `TERMS.md`, `PRIVACY.md` and `SECURITY.md` still say "Power Launcher" (the maintainer's
+  texts, dated; the other apps' own windows say it too until their next releases).
 
 ## 11. Key documents
 
@@ -81,5 +88,6 @@ None.
 
 | Date | Change | By |
 |---|---|---|
+| `2026-12-18` | PowerSuite 0.4.0 published (was Power Launcher 0.3.9); README, agent notes and publish script say PowerSuite. | Claude Fable 5.2 |
 | `2026-12-03` | Local folder renamed to `power-apps` (NAMING.md §4); references updated. | rename script |
 | `2026-12-03` | Index created; release names `<App>-<version>-macos-arm64.zip` + `SHA256SUMS`; Power Launcher's own entry; accents from the icons. | Claude Opus 5.5 |

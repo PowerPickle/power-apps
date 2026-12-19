@@ -154,7 +154,7 @@
     },
     {
       "id": "powerlauncher",
-      "name": "Power Launcher",
+      "name": "PowerSuite",
       "tagline": "Install, update and open the Power apps",
       "category": "Power apps",
       "bundle": "Power Launcher.app",
@@ -164,10 +164,10 @@
         66,
         79
       ],
-      "version": "0.3.9",
-      "url": "https://github.com/PowerPickle/power-apps/releases/download/powerlauncher-v0.3.9/PowerLauncher-0.3.9-macos-arm64.zip",
-      "sha256": "f2652282f8eaae5c835b442f1211bd951742a65fba98239f91cc1794a393a059",
-      "size": 7151147,
+      "version": "0.4.0",
+      "url": "https://github.com/PowerPickle/power-apps/releases/download/powerlauncher-v0.4.0/PowerLauncher-0.4.0-macos-arm64.zip",
+      "sha256": "751a2850f664be12dd5029821c1682125b1a4b8038fc015c6bae0d9ba05c02ab",
+      "size": 7157502,
       "min_macos": "26.0"
     }
   ]
