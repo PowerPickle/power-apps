@@ -3,9 +3,9 @@
 > **Plain-language beta document.** RKServicesPDX wrote these terms in everyday words for
 > the public beta. They have not been reviewed by a lawyer.
 
-Last updated: October 18, 2026
+Last updated: December 18, 2026
 
-These terms cover every Power app from RKServicesPDX ("RKS", "we", "us"): Power Launcher,
+These terms cover every Power app from RKServicesPDX ("RKS", "we", "us"): PowerSuite (called Power Launcher before version 0.4.0),
 Power3D, PowerSlicer, PowerScan, PowerPrint and PowerCut, including their command-line
 tools, their AI connections (MCP servers), and any updates. By installing or using an app, you agree to these terms. If you don't agree,
 don't use the apps.
@@ -52,7 +52,7 @@ from it are yours. AI answers can be wrong: check measurements,
 settings and anything else before relying on it.
 
 An AI app can only control a machine through a Power app after you allow (pair) it, in
-Power Launcher or any Power app, and then turn on AI control. If you turn it on, you are
+PowerSuite or any Power app, and then turn on AI control. If you turn it on, you are
 responsible for what the AI does with your machines, the same as if you did it yourself.
 
 ## 6. Plugins

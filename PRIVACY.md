@@ -3,9 +3,9 @@
 > **Plain-language beta document.** RKServicesPDX wrote this policy in everyday words for
 > the public beta. It has not been reviewed by a lawyer.
 
-Last updated: October 18, 2026
+Last updated: December 18, 2026
 
-This policy covers every Power app from RKServicesPDX ("RKS", "we", "us"): Power Launcher,
+This policy covers every Power app from RKServicesPDX ("RKS", "we", "us"): PowerSuite (called Power Launcher before version 0.4.0),
 Power3D, PowerSlicer, PowerScan, PowerPrint and PowerCut, with their command-line tools
 and AI connections (MCP servers).
 
@@ -37,9 +37,9 @@ The apps only connect to other computers in these cases:
 
 | Connection | When | What is sent |
 | --- | --- | --- |
-| GitHub (github.com and its download servers) | Power Launcher checks for the app list and updates, and when you download an app or update | An ordinary web request. GitHub sees your IP address, as for any website. No ID or account of ours is sent. |
+| GitHub (github.com and its download servers) | PowerSuite checks for the app list and updates, and when you download an app or update | An ordinary web request. GitHub sees your IP address, as for any website. No ID or account of ours is sent. |
 | An AI service you connected (for example Anthropic, or OpenAI and other OpenAI-compatible services) | Only when you use an AI feature | What that feature needs, for example the question you asked and the file or settings it is about. Apple Intelligence and models on your own computer (such as Ollama or LM Studio at a local address) keep it on your device. |
-| An AI app on your Mac, such as Claude (MCP) | When that AI app asks | Until you allow (pair) it in Power Launcher or a Power app, it sees only basic status. After that it can read what its request needs. Running machines or writing files outside the app's own folders also needs AI control turned on in Settings. What the AI app does with it is covered by its own policy. |
+| An AI app on your Mac, such as Claude (MCP) | When that AI app asks | Until you allow (pair) it in PowerSuite or a Power app, it sees only basic status. After that it can read what its request needs. Running machines or writing files outside the app's own folders also needs AI control turned on in Settings. What the AI app does with it is covered by its own policy. |
 | Your own machines and devices | When you connect them | Commands and files for that machine (printers, cameras, cutters, scanners, turntables, smart plugs), usually on your own network, USB or Bluetooth. |
 | Plugins you install | Whenever the plugin decides | A plugin is a normal program and can use the network. We don't control plugins written by others. |
 

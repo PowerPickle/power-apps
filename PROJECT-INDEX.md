@@ -74,8 +74,7 @@ otherwise the maintainer reviews and pushes.
 
 ## 10. Open work and next steps
 
-- `TERMS.md`, `PRIVACY.md` and `SECURITY.md` still say "Power Launcher" (the maintainer's
-  texts, dated; the other apps' own windows say it too until their next releases).
+None.
 
 ## 11. Key documents
 
@@ -88,6 +87,7 @@ otherwise the maintainer reviews and pushes.
 
 | Date | Change | By |
 |---|---|---|
+| `2026-12-18` | `TERMS.md`, `PRIVACY.md` and `SECURITY.md` say PowerSuite (name only; dated 2026-12-18). | Claude Fable 5.2 |
 | `2026-12-18` | PowerSuite 0.4.0 published (was Power Launcher 0.3.9); README, agent notes and publish script say PowerSuite. | Claude Fable 5.2 |
 | `2026-12-03` | Local folder renamed to `power-apps` (NAMING.md §4); references updated. | rename script |
 | `2026-12-03` | Index created; release names `<App>-<version>-macos-arm64.zip` + `SHA256SUMS`; Power Launcher's own entry; accents from the icons. | Claude Opus 5.5 |

@@ -3,11 +3,11 @@
 > **Plain-language beta document.** RKServicesPDX wrote this policy in everyday words for
 > the public beta. It has not been reviewed by a lawyer.
 
-Last updated: October 18, 2026
+Last updated: December 18, 2026
 
 ## Reporting a problem
 
-If you find a security problem in a Power app (Power Launcher, Power3D, PowerSlicer,
+If you find a security problem in a Power app (PowerSuite, Power3D, PowerSlicer,
 PowerScan, PowerPrint, PowerCut), its command-line tool or AI connection (MCP server), or
 the update and download process, please email
 **support@rkservicespdx.com** with "Security" in the subject.
@@ -34,7 +34,7 @@ There is no paid bug bounty during the beta.
 
 ## Supported versions
 
-Only the newest release of each app gets security fixes. Power Launcher tells you when an
+Only the newest release of each app gets security fixes. PowerSuite tells you when an
 update is available.
 
 ## In scope
